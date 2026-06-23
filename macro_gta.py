@@ -11,6 +11,7 @@ import mss
 import keyboard
 import pydirectinput
 from PIL import Image, ImageTk
+import random
 
 # Disable pydirectinput's default 100ms pause to allow fast keystrokes
 pydirectinput.PAUSE = 0.0
@@ -22,7 +23,7 @@ CONFIG_FILE = "macro_config.json"
 # Default configuration
 DEFAULT_CONFIG = {
     "hotkey": "F9",
-    "key_delay": 0.04,
+    "key_delay": 0.08,
     "target_box": [958, 176, 1334, 695],
 
     "component_boxes": [
@@ -496,10 +497,15 @@ class FingerprintMacroApp:
             self.root.after(0, lambda: self.set_status("AGUARDANDO HOTKEY"))
 
     def press_key(self, key, post_delay):
+        # Slower base hold time with random variance: 25ms to 55ms
+        hold_time = random.uniform(0.025, 0.055)
+        # Slower base delay with random variance (e.g. key_delay + 20ms to 70ms)
+        actual_delay = post_delay + random.uniform(0.020, 0.070)
+        
         pydirectinput.keyDown(key)
-        time.sleep(0.015)  # Hold key down for 15ms (perfect for 60fps game engines)
+        time.sleep(hold_time)
         pydirectinput.keyUp(key)
-        time.sleep(post_delay)
+        time.sleep(actual_delay)
 
 
     def navigate_and_select(self, targets, delay):

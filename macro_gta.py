@@ -22,7 +22,7 @@ CONFIG_FILE = "macro_config.json"
 # Default configuration
 DEFAULT_CONFIG = {
     "hotkey": "F9",
-    "key_delay": 0.015,
+    "key_delay": 0.02,
     "target_box": [958, 176, 1334, 695],
 
     "component_boxes": [
